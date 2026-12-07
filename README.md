@@ -15,8 +15,8 @@ The target setup is an ESP32 DevKit V1 with 4 MB flash and an ADJ 64P LED PRO in
 
 ## Quick start
 
-1. Install the [ESP-IDF v5.4.1 toolchain](#2-install-the-toolchain) on Linux or WSL2.
-2. Clone this repository and build the dry-run firmware: `idf.py -B build -DIDF_TARGET=esp32 build`.
+1. Install ESP-IDF v5.4.1 and the pinned ESP-Matter SDK on Linux or WSL2. Follow the [toolchain setup](#2-install-the-toolchain) and source both SDKs' `export.sh` scripts, ESP-IDF first, in the terminal you will use to build.
+2. Clone this repository, then run `cd Smart-DMX/firmware/matter-dmx` and build the dry-run firmware with `idf.py -B build -DIDF_TARGET=esp32 build`.
 3. Flash it to an ESP32 over USB: `idf.py -B build -p /dev/ttyUSB0 flash monitor`.
 4. Pair the device with your Matter controller using the setup code printed on the serial console, then test on/off, dimming and colors. The dry-run firmware logs RGB values over USB and leaves the DMX pins unused.
 5. Only after the wireless controls work, wire the RS-485 transmitter and flash the [physical build](#5-add-physical-dmx).
