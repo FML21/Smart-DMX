@@ -13,6 +13,16 @@ The target setup is an ESP32 DevKit V1 with 4 MB flash and an ADJ 64P LED PRO in
 | Reconnection after an ESP32 restart | Verified with dry-run firmware |
 | Physical DMX output and controller automations | Pending validation |
 
+## Quick start
+
+1. Install the [ESP-IDF v5.4.1 toolchain](#2-install-the-toolchain) on Linux or WSL2.
+2. Clone this repository and build the dry-run firmware: `idf.py -B build -DIDF_TARGET=esp32 build`.
+3. Flash it to an ESP32 over USB: `idf.py -B build -p /dev/ttyUSB0 flash monitor`.
+4. Pair the device with your Matter controller using the setup code printed on the serial console, then test on/off, dimming and colors. The dry-run firmware logs RGB values over USB and leaves the DMX pins unused.
+5. Only after the wireless controls work, wire the RS-485 transmitter and flash the [physical build](#5-add-physical-dmx).
+
+Full hardware list, wiring diagram and troubleshooting are in the steps below.
+
 ## 1. Gather the hardware
 
 Start with the ESP32 and a micro-USB data cable. Add the RS-485 transmitter after confirming that your Matter controller can control the light.
@@ -168,3 +178,7 @@ g++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -g \
 - [Pinned ESP-Matter build commands in CI](.github/workflows/matter.yml)
 - [American DJ 64P LED PRO manual, rev. 7/07, pages 6 and 9–10](https://www.ma-boite-a-archives.fr/BTS-SN/Cours/2015-2016/ActivitesEC2/Site_Materiel_Eclairage/res/64pledpro.pdf)
 - [ESTA DMX512 guide](https://tsp.esta.org/tsp/documents/docs/DMX512-A_Guide_%288x10%29_ESTA.PDF)
+
+## License
+
+Released under the [MIT license](LICENSE).
